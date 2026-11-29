@@ -52,7 +52,7 @@ module.exports = function(db) {
             Name: body.firstName + ' ' + body.lastName,
             phone: body.phone,
             postalCode: body.postalCode,
-            class: body.class,
+            classes: classes,
             lessonIDs: body.lessonIDs,
             numOfSpaces: body.numOfSpaces
         }   
@@ -84,7 +84,7 @@ module.exports = function(db) {
             console.log("Name:", body.firstName + " " + body.lastName);
             console.log("Phone:", body.phone);
             console.log("Postal code:", body.postalCode);
-            console.log("class:", body.class);
+            console.log("class:", classes);
             console.log("Lesson IDs:", body.lessonIDs);
             console.log("Number of Spaces:", body.numOfSpaces);
 
