@@ -68,10 +68,16 @@ module.exports = function(db) {
             console.log("Number of Spaces:", body.numOfSpaces);
             
             for(var x = 0; x > body.lessionIDs.length; x++) {
+                var ObjectId = await db.collection("lesson").findOne({
+                    id: body.lessonIDs[x]
+                });
+
+
                 await db.collection("lesson").updateOne(
-                    {id: lessonId[x]},
-                    {availableInventory: body.availableInventory[x]},
-                    {quantity: (body.quantity[x]) - 1}
+                    {id: body.lessonId[x]},
+                    {$set: {
+                        availableInventory: ObjectId.availableInventory - body.numOfSpaces[x]
+                    }}
                 );
             }
             response.json({ message: "Order received" });
