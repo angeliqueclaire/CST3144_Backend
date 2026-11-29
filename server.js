@@ -50,12 +50,12 @@ async function startServer() {
         
         app.use("/collection", apiRouter);
 
-        app.listen(app.get('port'), () => {
-            console.log(`Server listening on port ${app.get('port')}`);
-        });
-
         app.use("/", function(request, response) {
             response.send("Backend Collections");
+        });
+
+        app.listen(app.get('port'), () => {
+            console.log(`Server listening on port ${app.get('port')}`);
         });
 
     } catch (error) {
