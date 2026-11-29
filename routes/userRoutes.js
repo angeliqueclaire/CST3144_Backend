@@ -47,6 +47,7 @@ module.exports = function(db) {
 
     api.post("/orders", async function(request, response) {
         var body = request.body;
+        var classes = [];
 
         var order = {
             Name: body.firstName + ' ' + body.lastName,
@@ -75,6 +76,7 @@ module.exports = function(db) {
                         message: "No available spaces"
                     });
                 }
+                classes.push(mongoId.class);
             }
 
 
@@ -87,8 +89,6 @@ module.exports = function(db) {
             console.log("class:", classes);
             console.log("Lesson IDs:", body.lessonIDs);
             console.log("Number of Spaces:", body.numOfSpaces);
-
-            var classes = [];
             
             for(var x = 0; x < body.lessonIDs.length; x++) {
                 var mongoID = await db.collection("lesson").findOne({
@@ -102,7 +102,6 @@ module.exports = function(db) {
                         availableInventory: mongoID.availableInventory - body.numOfSpaces[x]
                     }}
                 );
-                classes.push(mongoId.class);
             }
             response.json({ message: "Order received" });
             
