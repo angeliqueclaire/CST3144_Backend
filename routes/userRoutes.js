@@ -68,15 +68,15 @@ module.exports = function(db) {
             console.log("Number of Spaces:", body.numOfSpaces);
             
             for(var x = 0; x < body.lessionIDs.length; x++) {
-                var ObjectId = await db.collection("lesson").findOne({
+                var mongoID = await db.collection("lesson").findOne({
                     id: body.lessonIDs[x]
                 });
 
 
                 await db.collection("lesson").updateOne(
-                    {id: body.lessonId[x]},
+                    {id: body.lessonIDs[x]},
                     {$set: {
-                        availableInventory: ObjectId.availableInventory - body.numOfSpaces[x]
+                        availableInventory: mongoID.availableInventory - body.numOfSpaces[x]
                     }}
                 );
             }
