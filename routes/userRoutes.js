@@ -48,6 +48,8 @@ module.exports = function(db) {
     api.post("/orders", async function(request, response) {
         var body = request.body;
 
+        console.log("Request body:", body);
+
         var order = {
             Name: body.firstName + ' ' + body.lastName,
             phone: body.phone,
