@@ -67,7 +67,7 @@ module.exports = function(db) {
             console.log("Lesson IDs:", body.lessonIDs);
             console.log("Number of Spaces:", body.numOfSpaces);
             
-            for(var x = 0; x > body.lessionIDs.length; x++) {
+            for(var x = 0; x < body.lessionIDs.length; x++) {
                 var ObjectId = await db.collection("lesson").findOne({
                     id: body.lessonIDs[x]
                 });
