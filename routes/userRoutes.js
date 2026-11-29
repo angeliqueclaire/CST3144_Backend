@@ -87,6 +87,8 @@ module.exports = function(db) {
             console.log("class:", body.class);
             console.log("Lesson IDs:", body.lessonIDs);
             console.log("Number of Spaces:", body.numOfSpaces);
+
+            var classes = [];
             
             for(var x = 0; x < body.lessonIDs.length; x++) {
                 var mongoID = await db.collection("lesson").findOne({
@@ -100,6 +102,7 @@ module.exports = function(db) {
                         availableInventory: mongoID.availableInventory - body.numOfSpaces[x]
                     }}
                 );
+                classes.push(mongoId.class);
             }
             response.json({ message: "Order received" });
             
