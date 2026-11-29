@@ -57,8 +57,27 @@ module.exports = function(db) {
         }   
 
         try {
+
+            for(var x = 0; x < body.lessonIDs.length; x++){
+                var mongoId = await db.collection("lesson").findOne({
+                    id: body.lessonIDs[x]
+                });
+
+                if (!mongoId) {
+                    return response.status(404).json({
+                        message: "Lesson not found"
+                    });
+                }
+
+                if (mongoId.availableInventory < body.numOfSpaces[x]) {
+                    return response.status(400).json({
+                        message: "No available spaces"
+                    });
+                }
+            }
+
+
             await db.collection("order").insertOne(order);
-            response.json({ message: "Order received" });
 
             console.log("Order received");
             console.log("Name:", body.firstName + " " + body.lastName);
@@ -81,7 +100,6 @@ module.exports = function(db) {
                 );
             }
             response.json({ message: "Order received" });
-            console.log("Order recieved")
             
         } catch (error) {
             console.error(error);
