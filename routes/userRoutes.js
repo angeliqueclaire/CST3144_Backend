@@ -48,8 +48,6 @@ module.exports = function(db) {
     api.post("/orders", async function(request, response) {
         var body = request.body;
 
-        console.log("Request body:", body);
-
         var order = {
             Name: body.firstName + ' ' + body.lastName,
             phone: body.phone,
@@ -68,7 +66,17 @@ module.exports = function(db) {
             console.log("Postal code:", body.postalCode);
             console.log("Lesson IDs:", body.lessonIDs);
             console.log("Number of Spaces:", body.numOfSpaces);
-
+            
+            for(var x = 0; x > body.lessionIDs.length; x++) {
+                await db.collection("lesson").updateOne(
+                    {id: lessonId[x]},
+                    {availableInventory: body.availableInventory[x]},
+                    {quantity: (body.quantity[x]) - 1}
+                );
+            }
+            response.json({ message: "Order received" });
+            console.log("Order recieved")
+            
         } catch (error) {
             console.error(error);
             response.status(500).json({
