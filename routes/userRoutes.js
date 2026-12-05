@@ -17,11 +17,25 @@ module.exports = function(db) {
         {id: 1010, class: 'Karate', rating: 1, location: 'Sharjah, Wanderers Club', price: 200, image: 'karate.png', availableInventory: 10, quantity: 0}
     ];
 
+    var teachers = [
+        {id: 1, firstname: 'John', lastname: 'Smith', image: 'teacher1.jpg'},
+        {id: 2, firstname: 'Jane', lastname: 'Doe', image: 'teacher2.jpg'},
+        {id: 3, firstname: 'Michael', lastname: 'Johnson', image: 'teacher3.jpg'}
+    ];
+
     db.collection("lesson").countDocuments()
     .then(function(count) {
         if(count == 0) {
             db.collection("lesson").insertMany(activity);
             console.log("Lessons added to MongoDB");
+        }
+    });
+
+    db.collection("teacher").countDocuments()
+    .then(function(count) {
+        if(count == 0) {
+            db.collection("teacher").insertMany(teachers);
+            console.log("Teachers added to MongoDB");
         }
     });
 
@@ -32,6 +46,16 @@ module.exports = function(db) {
         } catch(error) {
             console.log(error);
             response.status(500).json("Could not retrieve lessons");
+        }
+    });
+
+    api.get("/teachers", async function(request, response) {
+        try {
+            var teachers = await db.collection("teacher").find().toArray();
+            response.json(teachers);
+        } catch(error) {
+            console.log(error);
+            response.status(500).json("Could not retrieve teachers");
         }
     });
 
