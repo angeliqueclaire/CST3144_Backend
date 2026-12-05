@@ -45,6 +45,19 @@ module.exports = function(db) {
         }
     })
 
+    api.get("/search", async function(request,response) {
+        try {
+            var query = request.query.q;
+            var lessons = await db.collection("lesson").find({
+                class: {$regex: query, $options: "i"}
+        }).toArray();
+            response.json(lessons);
+        } catch(err) {
+            console.log(err);
+            response.status(500).json("Search failed");
+        }
+    })
+
     api.post("/orders", async function(request, response) {
         var body = request.body;
         var classes = [];
