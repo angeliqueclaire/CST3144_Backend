@@ -18,9 +18,9 @@ module.exports = function(db) {
     ];
 
     var teachers = [
-        {id: 1, firstname: 'John', lastname: 'Smith', image: 'teacher1.jpg'},
-        {id: 2, firstname: 'Jane', lastname: 'Doe', image: 'teacher2.jpg'},
-        {id: 3, firstname: 'Michael', lastname: 'Johnson', image: 'teacher3.jpg'}
+        {id: 1, firstname: 'John', lastname: 'Smith', image: 'teacher1.png'},
+        {id: 2, firstname: 'Jane', lastname: 'Doe', image: 'teacher2.png'},
+        {id: 3, firstname: 'Michael', lastname: 'Johnson', image: 'teacher3.png'}
     ];
 
     db.collection("lesson").countDocuments()
