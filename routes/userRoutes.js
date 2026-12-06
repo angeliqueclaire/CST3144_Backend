@@ -88,14 +88,29 @@ module.exports = function(db) {
     api.get("/search", async function(request,response) {
         try {
             var query = request.query.q;
+
             var lessons = await db.collection("lesson").find().toArray();
-            var filteredLessons = lessons.filter(function(lesson) {
-                return lesson.class.toLowerCase().includes(query.toLowerCase()) ||
-                        lesson.location.toLowerCase().includes(query.toLowerCase()) ||
-                        lesson.price.toString().includes(query) ||
-                        lesson.availableInventory.toString().includes(query);
+            var teachers = await db.collection("teacher").find().toArray();
+
+            var selectTeacher = teachers.find(function(teacher) {
+                var fullname = teacher.firstname + " " + teacher.lastname;
+                return fullname.toLowerCase().includes(query.toLowerCase());
             });
 
+            var filteredLessons;
+
+            if (selectTeacher) {
+                filteredLessons = lessons.filter(function(lesson) {
+                    return selectTeacher.lessons.includes(lesson.class);
+                });
+            } else {
+                filteredLessons = lessons.filter(function(lesson) {
+                    return lesson.class.toLowerCase().includes(query.toLowerCase()) ||
+                            lesson.location.toLowerCase().includes(query.toLowerCase()) ||
+                            lesson.price.toString().includes(query) ||
+                            lesson.availableInventory.toString().includes(query);
+                });
+            }
             response.json(filteredLessons);
         
         } catch(err) {
