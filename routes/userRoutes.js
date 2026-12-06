@@ -94,7 +94,7 @@ module.exports = function(db) {
 
             var selectTeacher = teachers.find(function(teacher) {
                 var fullname = teacher.firstname + " " + teacher.lastname;
-                return fullname.toLowerCase() == query.toLowerCase();
+                return fullname.toLowerCase().includes(query.toLowerCase());
             });
 
             var filteredLessons;
