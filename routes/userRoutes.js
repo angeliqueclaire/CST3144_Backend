@@ -7,9 +7,9 @@ module.exports = function(db) {
     var activity = [
         {id: 1001, class: 'Football', rating: 5, location: 'Dubai, Al Wasl Sports Club', price: 110, image: 'football.png', availableInventory: 10, quantity: 0, teacher: 'John Smith'},
         {id: 1002, class: 'Basketball', rating: 3,location: 'Dubai, JSS Private School', price: 120, image: 'basketball.png', availableInventory: 10, quantity: 0, teacher: 'Jane Doe'},
-        {id: 1003, class: 'Swimming', rating: 5, location: 'Abu Dhabi, Country Club', price: 130, image: 'swimming.png', availableInventory: 10, quantity: 0, teacher: 'Michael Johnson'},
-        {id: 1004, class: 'Tennis', rating: 3, location: 'Dubai, Al Naayat Street', price: 140, image: 'tennis.png', availableInventory: 10, quantity: 0, teacher: 'John Smith'},
-        {id: 1005, class: 'Cricket', rating: 4, location: 'Abu Dhabi, Zayed  City', price: 150, image: 'cricket.png', availableInventory: 10, quantity: 0, teacher: 'Jane Doe'},
+        {id: 1003, class: 'Swimming', rating: 5, location: 'Abu Dhabi, Country Club', price: 130, image: 'swimming.png', availableInventory: 10, quantity: 0, teacher: 'Michael Johnson, Jane Doe'},
+        {id: 1004, class: 'Tennis', rating: 3, location: 'Dubai, Al Naayat Street', price: 140, image: 'tennis.png', availableInventory: 10, quantity: 0, teacher: 'John Smith, Jane Doe'},
+        {id: 1005, class: 'Cricket', rating: 4, location: 'Abu Dhabi, Zayed  City', price: 150, image: 'cricket.png', availableInventory: 10, quantity: 0, teacher: 'Michael Johnson'},
         {id: 1006, class: 'Dance', rating: 3, location: 'Sharjah, Wanderers Club', price: 160, image: 'dance.png', availableInventory: 10, quantity: 0, teacher: 'Michael Johnson'},
         {id: 1007, class: 'Singing', rating: 2, location: 'Dubai, Al Wasl Sports Club', price: 170, image: 'singing.png', availableInventory: 10, quantity: 0, teacher: 'John Smith'},
         {id: 1008, class: 'Gymnastics', rating: 4, location: 'Sharjah, Baseline Academy', price: 180, image: 'gymnastics.png', availableInventory: 10, quantity: 0, teacher: 'Jane Doe'},
@@ -94,7 +94,7 @@ module.exports = function(db) {
 
             var selectTeacher = teachers.find(function(teacher) {
                 var fullname = teacher.firstname + " " + teacher.lastname;
-                return fullname.toLowerCase().includes(query.toLowerCase());
+                return fullname.toLowerCase() == query.toLowerCase();
             });
 
             var filteredLessons;
@@ -108,7 +108,8 @@ module.exports = function(db) {
                     return lesson.class.toLowerCase().includes(query.toLowerCase()) ||
                             lesson.location.toLowerCase().includes(query.toLowerCase()) ||
                             lesson.price.toString().includes(query) ||
-                            lesson.availableInventory.toString().includes(query);
+                            lesson.availableInventory.toString().includes(query) ||
+                            (lesson.teachers && lesson.teachers.toLowerCase().includes(query.toLowerCase()));
                 });
             }
             response.json(filteredLessons);
