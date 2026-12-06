@@ -99,6 +99,10 @@ module.exports = function(db) {
 
             var filteredLessons;
 
+            if(query === "") {
+                return response.json(lessons);
+            }
+
             if (selectTeacher) {
                 filteredLessons = lessons.filter(function(lesson) {
                     return selectTeacher.lessons.includes(lesson.class);
