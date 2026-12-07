@@ -3,57 +3,6 @@ var express = require('express');
 module.exports = function(db) {
     var api = express.Router();
 
-    var activity = [
-        {id: 1001, class: 'Football', rating: 5, location: 'Dubai, Al Wasl Sports Club', price: 110, image: 'football.png', availableInventory: 10, quantity: 0, teacher: 'John Smith'},
-        {id: 1002, class: 'Basketball', rating: 3,location: 'Dubai, JSS Private School', price: 120, image: 'basketball.png', availableInventory: 10, quantity: 0, teacher: 'Jane Doe'},
-        {id: 1003, class: 'Swimming', rating: 5, location: 'Abu Dhabi, Country Club', price: 130, image: 'swimming.png', availableInventory: 10, quantity: 0, teacher: 'Michael Johnson, Jane Doe'},
-        {id: 1004, class: 'Tennis', rating: 3, location: 'Dubai, Al Naayat Street', price: 140, image: 'tennis.png', availableInventory: 10, quantity: 0, teacher: 'John Smith, Jane Doe'},
-        {id: 1005, class: 'Cricket', rating: 4, location: 'Abu Dhabi, Zayed  City', price: 150, image: 'cricket.png', availableInventory: 10, quantity: 0, teacher: 'Michael Johnson'},
-        {id: 1006, class: 'Dance', rating: 3, location: 'Sharjah, Wanderers Club', price: 160, image: 'dance.png', availableInventory: 10, quantity: 0, teacher: 'Michael Johnson'},
-        {id: 1007, class: 'Singing', rating: 2, location: 'Dubai, Al Wasl Sports Club', price: 170, image: 'singing.png', availableInventory: 10, quantity: 0, teacher: 'John Smith'},
-        {id: 1008, class: 'Gymnastics', rating: 4, location: 'Sharjah, Baseline Academy', price: 180, image: 'gymnastics.png', availableInventory: 10, quantity: 0, teacher: 'Jane Doe'},
-        {id: 1009, class: 'Ice Hockey', rating: 3, location: 'Abu Dhabi, Zayed City', price: 190, image: 'ice_hockey.png', availableInventory: 10, quantity: 0, teacher: 'Michael Johnson'},
-        {id: 1010, class: 'Karate', rating: 1, location: 'Sharjah, Wanderers Club', price: 200, image: 'karate.png', availableInventory: 10, quantity: 0, teacher: 'John Smith'}
-    ];
-
-    var teachers = [
-        {
-            id: 1, firstname: 'John', 
-            lastname: 'Smith', 
-            image: 'teacher1.png',
-            lessons: ['Football', 'Tennis', 'Singing', 'Karate']
-        },
-        {
-            id: 2, firstname: 'Jane', 
-            lastname: 'Doe',
-            image: 'teacher2.png',
-            lessons: ['Basketball', 'Swimming', 'Tennis', 'Gymnastics']
-        },
-        {
-            id: 3, 
-            firstname: 'Michael', 
-            lastname: 'Johnson',    
-            image: 'teacher3.png',
-            lessons: ['Swimming', 'Ice Hockey', 'Cricket', 'Dance']
-        }
-    ];
-
-    db.collection("lesson").countDocuments()
-    .then(function(count) {
-        if(count == 0) {
-            db.collection("lesson").insertMany(activity);
-            console.log("Lessons added to MongoDB");
-        }
-    });
-
-    db.collection("teacher").countDocuments()
-    .then(function(count) {
-        if(count == 0) {
-            db.collection("teacher").insertMany(teachers);
-            console.log("Teachers added to MongoDB");
-        }
-    });
-
     api.get("/lessons", async function(request, response) {
         try {
             var lessons = await db.collection("lesson").find().toArray();
