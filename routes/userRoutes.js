@@ -74,6 +74,25 @@ module.exports = function(db) {
         }
     });
 
+    api.get("/lessons/:id", async function(request, response) {
+        try {
+            var lessonId = Number(request.params.id);
+            var lesson = await db.collection("lesson").findOne(
+                {id: lessonId}
+            );
+            
+            if(!lesson) {
+                return response.status(404).json({
+                    message: "Lesson not found"
+                });
+            }
+            response.json(lesson);
+        } catch(error) {
+            console.log(error);
+            response.status(500).json("Could not retrieve lesson");
+        }
+    }),
+
     api.get("/orders", async function(request, response) {
         try {
             var orders = await db.collection("order").find().toArray();
